@@ -44,3 +44,4 @@ daftar_produk_toko = [
 
 with open ("daftar_produk_toko.json", mode = "w", encoding = "utf-8") as write_file:
     json.dump(daftar_produk_toko, write_file, indent = 4)
+    
