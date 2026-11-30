@@ -41,6 +41,7 @@ def data_awal_user():
         }
     ]
 def data_awal_produk():
+    # tampa stok
     return [
         {
             "id_produk": 1,
