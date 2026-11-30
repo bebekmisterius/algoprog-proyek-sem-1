@@ -45,32 +45,27 @@ def data_awal_produk():
         {
             "id_produk": 1,
             "nama_produk": "Butter Croissant",
-            "harga": 25000,
-            "stok": 50
+            "harga": 25000
         },
         {
             "id_produk": 2,
             "nama_produk": "Pain au Chocolat",
-            "harga": 28000,
-            "stok": 30
+            "harga": 2800
         },
         {
             "id_produk": 3,
             "nama_produk": "Classic Cheesecake",
-            "harga": 45000,
-            "stok": 20
+            "harga": 45000
         },
         {
             "id_produk": 4,
             "nama_produk": "Cinnamon Roll",
-            "harga": 22000,
-            "stok": 100
+            "harga": 22000
         },
         {
             "id_produk": 5,
             "nama_produk": "Sourdough Loaf",
-            "harga": 40000,
-            "stok": 200
+            "harga": 40000
         }
     ]
 def data_awal_transaksi():
