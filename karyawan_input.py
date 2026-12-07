@@ -37,5 +37,5 @@ class KaryawanPembelian():
         print("-" * 56)
         print(f"TOTAL PEMBELIAN : Rp {data_pmb['total']:,}")
         print("=" * 56)
-
+# belum selesai
     
