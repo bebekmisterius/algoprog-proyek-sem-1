@@ -1,5 +1,4 @@
 # input karyawan
-import random
 class KaryawanPembelian():
     def __init__(self, db, purchases, file_purchases="purchases.json", prefix_id="TRX"):
         self.db = db
