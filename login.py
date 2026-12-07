@@ -1,7 +1,14 @@
 def login():
     print("\n=== LOGIN ===")
 
-    email = input("Email: ")
+    def input_email():
+        while True:
+        email = input("Email: ").strip().lower()
+        if not email:
+            print("Email tidak boleh kosong!")
+        elif not email.endswith(".admin@gmail.com")
+            print("Harus di Akhiri @gmail.com)
+    
     username = input("Username: ")
     password = input("Password: ")
 
@@ -28,4 +35,5 @@ def main():
         if ulang.lower() != "y":
             print("Program selesai.")
             break
+            
 
