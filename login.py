@@ -6,7 +6,7 @@ def login():
         email = input("Email: ").strip().lower()
         if not email:
             print("Email tidak boleh kosong!")
-        elif not email.endswith(".admin@gmail.com")
+        elif not email.endswith(".admin@gmail.com"):
             print("Harus di Akhiri @gmail.com)
     
     username = input("Username: ")
