@@ -5,10 +5,13 @@ def login():
         email = input("Email: ").strip().lower()
         if not email:
             print("Email tidak boleh kosong!")
+
         elif not email.endswith("@gmail.com"):
             print("Harus di Akhiri @gmail.com")
         else:
             break
+
+
     
     username = input("Username: ")
     password = input("Password: ")
