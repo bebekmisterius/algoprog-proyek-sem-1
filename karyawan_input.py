@@ -1,3 +1,6 @@
+import json
+import os
+from datetime import datetime
 # input karyawan
 class KaryawanPembelian():
     def __init__(self, db, purchases, file_purchases="purchases.json", prefix_id="TRX"):
@@ -15,6 +18,73 @@ class KaryawanPembelian():
             if nomor > angka_tertinggi:
                 angka_tertinggi = nomor
         return f"{self.prefix_id}{angka_tertinggi + 1:03d}"
+
+    def input_pembelian(self, nama_petugas=None):
+        print("\n=== INPUT DATA PEMBELIAN TOKO KUE ===")
+        id_transaksi = self._angka_otomatis()
+        waktu_sekarang = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        print(f"ID Pembelian   : {id_transaksi}")
+        print(f"Tanggal/Waktu  : {waktu_sekarang}")
+
+        if nama_petugas:
+            petugas = nama_petugas
+            print(f"Karyawan Input : {petugas}")
+        else:
+            petugas = input("Karyawan Input : ").strip()
+
+        supplier = input("Nama Customer  : ").strip()
+        items = []
+
+        while True:
+            print("\n--- Tambah Pesanan ---")
+            nama_barang = input("Nama Barang    : ").strip()
+            if not nama_barang:
+                print("Nama barang tidak boleh kosong.")
+                continue
+
+            try:
+                qty = int(input("Jumlah (Qty)   : "))
+                harga_satuan = int(input("Harga Satuan   : "))
+                if qty <= 0 or harga_satuan <= 0:
+                    print("Jumlah dan harga satuan harus lebih dari 0.")
+                    continue
+            except ValueError:
+                print("Input jumlah dan harga harus berupa angka bulat!")
+                continue
+
+            subtotal = qty * harga_satuan
+            items.append({
+                "nama_barang": nama_barang,
+                "qty": qty,
+                "harga_satuan": harga_satuan,
+                "subtotal": subtotal,
+            })
+            print(f"Subtotal item  : Rp {subtotal:,}")
+
+            lanjut = input("Tambah barang lagi? (y/n): ").strip().lower()
+            if lanjut != "y":
+                break
+
+        if not items:
+            print("Transaksi dibatalkan karena tidak ada barang yang diinput.")
+            return None
+
+        total_pembelian = sum(item["subtotal"] for item in items)
+
+        data_pmb = {
+            "id": id_transaksi,
+            "waktu": waktu_sekarang,
+            "petugas": petugas,
+            "supplier": supplier,
+            "items": items,
+            "total": total_pembelian,
+        }
+
+        self.purchases.append(data_pmb)
+        self._simpan_data()
+        self.cetak_nota_pembelian(data_pmb)
+        return data_pmb
 
     def cetak_nota_pembelian(self, data_pmb):
         print("\n" + "=" * 56)
