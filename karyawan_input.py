@@ -90,16 +90,15 @@ class KaryawanPembelian:
                 continue
 
         return f"{self.prefix_id}{angka_tertinggi + 1:03d}"
- 
-    def _format_rupiah(nominal):
+
+    def _format_rupiah(self, nominal):
         """Memformat angka menjadi tampilan Rupiah (contoh: Rp 15.000)."""
         try:
             return f"Rp {int(nominal):,}".replace(",", ".")
         except (ValueError, TypeError):
             return "Rp 0"
 
-    @staticmethod
-    def _input_wajib(prompt):
+    def _input_wajib(self, prompt):
         """Meminta input teks yang tidak boleh kosong."""
         while True:
             nilai = input(prompt).strip()
@@ -107,8 +106,7 @@ class KaryawanPembelian:
                 return nilai
             print("Input tidak boleh kosong. Silakan isi kembali.")
 
-    @staticmethod
-    def _input_angka_positif(prompt):
+    def _input_angka_positif(self, prompt):
         """Meminta input angka bulat lebih dari 0."""
         while True:
             raw = input(prompt).strip()
@@ -121,8 +119,7 @@ class KaryawanPembelian:
             except ValueError:
                 print("Input harus berupa angka bulat tanpa titik/koma! (contoh: 15000)")
 
-    @staticmethod
-    def _input_ya_tidak(prompt):
+    def _input_ya_tidak(self, prompt):
         """Memastikan pengguna hanya memasukkan 'y' atau 'n'."""
         while True:
             jawaban = input(prompt).strip().lower()
@@ -256,7 +253,7 @@ class KaryawanPembelian:
 
 
 def main():
-    app = KaryawanPembelian()
+    app = KaryawanPembelian(None, None)
 
     while True:
         try:
