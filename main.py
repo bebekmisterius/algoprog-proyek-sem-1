@@ -4,6 +4,8 @@ from karyawan_input import KaryawanPembelian
 import json
 from edit_transaksi import edit_transaksi
 from hapus_transaksi import hapus_transaksi
+from laporan import tampilkan_laporan
+from riwayat import tampilkan_riwayat
 
 def lihat_produk():
     try:
@@ -54,6 +56,10 @@ def main():
             edit_transaksi(app)
         elif menu == "history transaksi":
             app.lihat_riwayat_pembelian()
+        elif menu == "laporan":
+            tampilkan_laporan(app)
+        elif menu == "riwayat akses":
+            tampilkan_riwayat()
         elif menu == "hapus transaksi":
             hapus_transaksi(app)
         elif menu == "keluar":

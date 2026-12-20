@@ -1,3 +1,4 @@
+from riwayat import catat_riwayat
 def login():
     print("\n=== LOGIN ===")
     
@@ -20,6 +21,7 @@ def login():
         print("Login berhasil!")
         print("Role: Admin")
         print("Akses: Full Access")
+        catat_riwayat(email, username, 'kepala_toko')
         return 'kepala_toko'
 
 
@@ -27,10 +29,12 @@ def login():
         print("Login berhasil!")
         print("Role: Karyawan")
         print("Akses: Login Only")
+        catat_riwayat(email, username, 'karyawan')
         return 'karyawan'
 
     else:
         print("Login gagal! Data tidak sesuai.")
+        catat_riwayat(email, username, None)
         return None
 
 
