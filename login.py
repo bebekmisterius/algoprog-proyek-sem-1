@@ -38,18 +38,3 @@ def login():
         return None
 
 
-def main():
-    while True:
-        role = login()
-
-        if role is not None:
-            break
-
-        ulang = input("\nLogin lagi? (y/n): ")
-        if ulang.lower() != "y":
-            print("Program selesai.")
-            break
-
-
-main()
-
