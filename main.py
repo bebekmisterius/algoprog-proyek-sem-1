@@ -1,6 +1,9 @@
 from login import login
 from akses import Akses, boleh_diakses
 from karyawan_input import KaryawanPembelian
+import json
+from edit_transaksi import edit_transaksi
+from hapus_transaksi import hapus_transaksi
 
 def lihat_produk():
     try:
@@ -14,7 +17,7 @@ def lihat_produk():
     for p in produk:
         harga = f"Rp {p['harga']:,}".replace(",", ".")
         print(f"{p['id_produk']:<7} {p['nama_produk']:<22} {harga}")
-        
+
 def main():
     while True:
         role = login()
@@ -24,11 +27,8 @@ def main():
     app = KaryawanPembelian(None, None)
     daftar_menu = Akses[role]
 
-    for nomor, nama in enumerate(daftar_menu, start=1):
-        print(f"{nomor}. {nama}")
-
     while True:
-        print("\n=== MENU ===")
+        print("MENU")
         for nomor, nama in enumerate(daftar_menu, start=1):
             print(f"{nomor}. {nama}")
 
@@ -50,10 +50,17 @@ def main():
             lihat_produk()
         elif menu == "input transaksi":
             app.input_pembelian()
+        elif menu == "edit transaksi":
+            edit_transaksi(app)
         elif menu == "history transaksi":
             app.lihat_riwayat_pembelian()
+        elif menu == "hapus transaksi":
+            hapus_transaksi(app)
         elif menu == "keluar":
             print("Program selesai.")
             break
+
         else:
             print("Fitur belum tersedia.")
+if __name__ == "__main__":
+    main()

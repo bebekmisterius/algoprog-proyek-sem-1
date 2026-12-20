@@ -1,6 +1,7 @@
 import json
 import os
 from datetime import datetime
+
 class KaryawanPembelian:
     def __init__(self, db, purchases, file_purchases="purchases.json", prefix_id="TRX"):
         self.db = db
@@ -8,7 +9,6 @@ class KaryawanPembelian:
         self.file_purchases = file_purchases
         self.prefix_id = prefix_id
 
-        # Jika purchases tidak dikirim dari luar, muat otomatis dari file JSON
         if purchases is None:
             self.purchases = self._muat_data()
         elif isinstance(purchases, list):
@@ -18,7 +18,6 @@ class KaryawanPembelian:
             self.purchases = []
 
     def _muat_data(self):
-        """Membaca data pembelian dari file JSON dengan aman."""
         if not os.path.exists(self.file_purchases):
             return []
 
@@ -40,14 +39,13 @@ class KaryawanPembelian:
             return []
 
     def _simpan_data(self):
-        """Menyimpan seluruh data pembelian ke file JSON dengan aman."""
+    
         temp_file = f"{self.file_purchases}.tmp"
         try:
             folder = os.path.dirname(self.file_purchases)
             if folder:
                 os.makedirs(folder, exist_ok=True)
 
-            # Tulis ke file sementara terlebih dahulu agar file utama tetap aman
             with open(temp_file, "w", encoding="utf-8") as file:
                 json.dump(self.purchases, file, indent=4, ensure_ascii=False)
 
@@ -60,7 +58,6 @@ class KaryawanPembelian:
         except Exception as err:
             print(f"Terjadi kesalahan tak terduga saat menyimpan data: {err}")
 
-        # Bersihkan file sementara jika terjadi kegagalan
         try:
             if os.path.exists(temp_file):
                 os.remove(temp_file)
@@ -69,7 +66,6 @@ class KaryawanPembelian:
         return False
 
     def _angka_otomatis(self):
-        """Membuat ID transaksi berurutan (contoh: TRX001, TRX002, ...)."""
         if not self.purchases:
             return f"{self.prefix_id}001"
 
@@ -91,15 +87,20 @@ class KaryawanPembelian:
 
         return f"{self.prefix_id}{angka_tertinggi + 1:03d}"
 
+    def _muat_produk(self):
+        try:
+            with open("daftar_produk_toko.json", "r", encoding="utf-8") as file:
+                return json.load(file)
+        except (OSError, json.JSONDecodeError):
+            return []
+
     def _format_rupiah(self, nominal):
-        """Memformat angka menjadi tampilan Rupiah (contoh: Rp 15.000)."""
         try:
             return f"Rp {int(nominal):,}".replace(",", ".")
         except (ValueError, TypeError):
             return "Rp 0"
 
     def _input_wajib(self, prompt):
-        """Meminta input teks yang tidak boleh kosong."""
         while True:
             nilai = input(prompt).strip()
             if nilai:
@@ -107,7 +108,6 @@ class KaryawanPembelian:
             print("Input tidak boleh kosong. Silakan isi kembali.")
 
     def _input_angka_positif(self, prompt):
-        """Meminta input angka bulat lebih dari 0."""
         while True:
             raw = input(prompt).strip()
             try:
@@ -120,7 +120,7 @@ class KaryawanPembelian:
                 print("Input harus berupa angka bulat tanpa titik/koma! (contoh: 15000)")
 
     def _input_ya_tidak(self, prompt):
-        """Memastikan pengguna hanya memasukkan 'y' atau 'n'."""
+
         while True:
             jawaban = input(prompt).strip().lower()
             if jawaban in ("y", "n"):
@@ -128,13 +128,13 @@ class KaryawanPembelian:
             print("Masukkan hanya 'y' (ya) atau 'n' (tidak).")
 
     def input_pembelian(self, nama_petugas=None):
-        """Menjalankan alur input transaksi pembelian baru."""
+
         try:
-            print("\n=== INPUT DATA PEMBELIAN TOKO KUE ===")
+            print("INPUT TRANSAKSI PENJUALAN")
             id_transaksi = self._angka_otomatis()
             waktu_sekarang = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-            print(f"ID Pembelian   : {id_transaksi}")
+            print(f"ID Transaksi   : {id_transaksi}")
             print(f"Tanggal/Waktu  : {waktu_sekarang}")
 
             if nama_petugas and str(nama_petugas).strip():
@@ -143,32 +143,40 @@ class KaryawanPembelian:
             else:
                 petugas = self._input_wajib("Karyawan Input : ")
 
-            supplier = self._input_wajib("Nama Supplier  : ")
+            pelanggan = input("Nama Pelanggan : ").strip() or "Umum"
+            produk = self._muat_produk()
+            if not produk:
+                print("Daftar produk tidak ditemukan (daftar_produk_toko.json).")
+                return None
             items = []
 
             while True:
-                print("\n--- Tambah Pesanan (ketik 'batal' untuk berhenti) ---")
-                nama_barang = input("Nama Barang    : ").strip()
+                print("--- Daftar Produk ---")
+                for nomor, p in enumerate(produk, start=1):
+                    print(f"{nomor}. {p['nama_produk']:<22} {self._format_rupiah(p['harga'])}")
 
-                if nama_barang.lower() == "batal":
+                pilih = input("Nomor produk (ketik 'batal' untuk berhenti): ").strip()
+                if pilih.lower() == "batal":
                     break
-                if not nama_barang:
-                    print("Nama barang tidak boleh kosong.")
+                if not pilih.isdigit() or not 1 <= int(pilih) <= len(produk):
+                    print("Nomor produk tidak valid.")
                     continue
 
+                p = produk[int(pilih) - 1]
                 qty = self._input_angka_positif("Jumlah (Qty)   : ")
-                harga_satuan = self._input_angka_positif("Harga Satuan   : ")
+                harga_satuan = p["harga"]
 
                 subtotal = qty * harga_satuan
                 items.append({
-                    "nama_barang": nama_barang,
+                    "id_produk": p["id_produk"],
+                    "nama_barang": p["nama_produk"],
                     "qty": qty,
                     "harga_satuan": harga_satuan,
                     "subtotal": subtotal,
                 })
                 print(f"Subtotal item  : {self._format_rupiah(subtotal)}")
 
-                if self._input_ya_tidak("Tambah barang lagi? (y/n): ") != "y":
+                if self._input_ya_tidak("Tambah produk lagi? (y/n): ") != "y":
                     break
 
             if not items:
@@ -181,7 +189,7 @@ class KaryawanPembelian:
                 "id": id_transaksi,
                 "waktu": waktu_sekarang,
                 "petugas": petugas,
-                "supplier": supplier,
+                "pelanggan": pelanggan,
                 "items": items,
                 "total": total_pembelian,
             }
@@ -190,36 +198,35 @@ class KaryawanPembelian:
             berhasil_simpan = self._simpan_data()
 
             if not berhasil_simpan:
-                # Kembalikan list memori ke kondisi semula jika gagal menyimpan
                 self.purchases.pop()
                 print("Transaksi dibatalkan karena data gagal disimpan ke file.")
                 return None
 
-            print(f"\nData berhasil disimpan ke '{self.file_purchases}'.")
+            print(f"Data berhasil disimpan ke '{self.file_purchases}'.")
             self.cetak_nota_pembelian(data_pmb)
             return data_pmb
 
         except (KeyboardInterrupt, EOFError):
-            print("\n\nInput transaksi dibatalkan oleh pengguna.")
+            print("Input transaksi dibatalkan oleh pengguna.")
             return None
         except Exception as err:
-            print(f"\nTerjadi kesalahan saat memproses transaksi: {err}")
+            print(f"Terjadi kesalahan saat memproses transaksi: {err}")
             return None
 
     def cetak_nota_pembelian(self, data_pmb):
-        """Menampilkan nota pembelian dengan rapi."""
+
         if not isinstance(data_pmb, dict):
             print("Data nota tidak valid.")
             return
 
         try:
             print("\n" + "=" * 60)
-            print("                  NOTA PEMBELIAN TOKO KUE")
+            print("                  NOTA PENJUALAN TOKO KUE")
             print("=" * 60)
-            print(f"ID Pembelian   : {data_pmb.get('id', '-')}")
+            print(f"ID Transaksi   : {data_pmb.get('id', '-')}")
             print(f"Tanggal/Waktu  : {data_pmb.get('waktu', '-')}")
             print(f"Karyawan Input : {data_pmb.get('petugas', '-')}")
-            print(f"Nama Supplier  : {data_pmb.get('supplier', '-')}")
+            print(f"Nama Pelanggan : {data_pmb.get('pelanggan', data_pmb.get('supplier', '-'))}")
             print("-" * 60)
 
             items = data_pmb.get("items", [])
@@ -236,18 +243,17 @@ class KaryawanPembelian:
                     print(f"- {nama:<22} {qty} x {harga:<12} = {subtotal}")
 
             print("-" * 60)
-            print(f"TOTAL PEMBELIAN : {self._format_rupiah(data_pmb.get('total', 0))}")
+            print(f"TOTAL BAYAR     : {self._format_rupiah(data_pmb.get('total', 0))}")
             print("=" * 60)
         except Exception as err:
             print(f"Gagal mencetak nota pembelian: {err}")
 
     def lihat_riwayat_pembelian(self):
-        """Menampilkan seluruh riwayat transaksi yang tersimpan."""
         if not self.purchases:
-            print("\nBelum ada data pembelian yang tersimpan.")
+            print("Belum ada transaksi yang tersimpan.")
             return
 
-        print(f"\n=== RIWAYAT PEMBELIAN ({len(self.purchases)} transaksi) ===")
+        print(f"=== RIWAYAT TRANSAKSI ({len(self.purchases)} transaksi) ===")
         for pembelian in self.purchases:
             self.cetak_nota_pembelian(pembelian)
 
@@ -257,9 +263,9 @@ def main():
 
     while True:
         try:
-            print("\n=== MENU KARYAWAN PEMBELIAN TOKO KUE ===")
-            print("1. Input Pembelian Baru")
-            print("2. Lihat Riwayat Pembelian")
+            print("=== MENU KASIR TOKO KUE ===")
+            print("1. Input Transaksi Baru")
+            print("2. Lihat Riwayat Transaksi")
             print("3. Keluar")
 
             pilihan = input("Pilih menu (1-3): ").strip()
@@ -274,7 +280,7 @@ def main():
             else:
                 print("Pilihan tidak valid. Silakan masukkan angka 1, 2, atau 3.")
         except (KeyboardInterrupt, EOFError):
-            print("\nProgram dihentikan oleh pengguna.")
+            print("Program dihentikan oleh pengguna.")
             break
         except Exception as err:
             print(f"Terjadi kesalahan pada menu utama: {err}")
