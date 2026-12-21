@@ -1,0 +1,41 @@
+{% extends "kasir/base.html" %}
+{% load rupiah %}
+{% block judul %}History transaksi{% endblock %}
+{% block isi %}
+<h1>History transaksi</h1>
+<p class="sub">Transaksi terbaru ada di paling atas. Klik ID untuk melihat nota.</p>
+{% if daftar %}
+<div class="gulir">
+<table class="tabel">
+  <thead>
+    <tr>
+      <th>ID</th><th>Waktu</th><th>Pelanggan</th><th>Kasir</th><th>Pesanan</th><th class="angka">Total</th>
+      {% if bisa_edit or bisa_hapus %}<th>Aksi</th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in daftar %}
+    <tr>
+      <td class="kode"><a href="{% url 'nota' t.id %}">{{ t.id }}</a></td>
+      <td class="kode">{{ t.waktu }}</td>
+      <td>{{ t.pelanggan }}</td>
+      <td>{{ t.petugas }}</td>
+      <td>{{ t.ringkas }}</td>
+      <td class="angka">{{ t.total|rupiah }}</td>
+      {% if bisa_edit or bisa_hapus %}
+      <td>
+        <span class="tautan-aksi">
+          {% if bisa_edit %}<a href="{% url 'edit_form' t.id %}">Edit</a>{% endif %}
+          {% if bisa_hapus %}<a class="bahaya-teks" href="{% url 'hapus_konfirmasi' t.id %}">Hapus</a>{% endif %}
+        </span>
+      </td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="kosong">Belum ada transaksi. <a href="{% url 'transaksi_baru' %}">Catat transaksi pertama</a>.</p>
+{% endif %}
+{% endblock %}

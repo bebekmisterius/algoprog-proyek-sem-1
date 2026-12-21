@@ -1,0 +1,21 @@
+{% extends "kasir/base.html" %}
+{% load rupiah %}
+{% block judul %}Produk{% endblock %}
+{% block isi %}
+<h1>Produk</h1>
+<p class="sub">Kue yang dijual di toko beserta harganya.</p>
+{% if daftar %}
+<div class="gulir">
+<table class="tabel">
+  <thead><tr><th>Kode</th><th>Nama kue</th><th class="angka">Harga</th></tr></thead>
+  <tbody>
+    {% for p in daftar %}
+    <tr><td class="kode">{{ p.id_produk }}</td><td>{{ p.nama_produk }}</td><td class="angka">{{ p.harga|rupiah }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="kosong">Daftar produk belum ada. Pastikan file daftar_produk_toko.json ada di folder proyek.</p>
+{% endif %}
+{% endblock %}

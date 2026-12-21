@@ -1,0 +1,102 @@
+{% extends "kasir/base.html" %}
+{% load rupiah %}
+{% block judul %}Input transaksi{% endblock %}
+{% block isi %}
+<h1>Input transaksi</h1>
+<p class="sub">Isi jumlah kue yang dibeli pelanggan. Struk ikut berubah saat Anda mengetik.</p>
+{% if produk_kosong %}
+<p class="kosong">Daftar produk belum ada. Pastikan file daftar_produk_toko.json ada di folder proyek.</p>
+{% else %}
+<form method="post">
+  {% csrf_token %}
+  <div class="dua">
+    <div>
+      <label for="pelanggan" style="margin-top:0">Nama pelanggan</label>
+      <input id="pelanggan" name="pelanggan" value="{{ pelanggan }}" placeholder="Kosongkan untuk pelanggan umum" autocomplete="off" style="max-width:420px">
+      <h2 class="h2-kecil">Kue</h2>
+      <div class="daftar-kue">
+        {% for b in baris %}
+        <div class="kue">
+          <label for="qty_{{ b.p.id_produk }}">
+            <span class="kue-nama">{{ b.p.nama_produk }}</span>
+            <span class="kue-harga">{{ b.p.harga|rupiah }}</span>
+          </label>
+          <input id="qty_{{ b.p.id_produk }}" name="qty_{{ b.p.id_produk }}" type="number" min="0" step="1"
+                 inputmode="numeric" placeholder="0" value="{{ b.qty }}"
+                 data-harga="{{ b.p.harga }}" data-nama="{{ b.p.nama_produk }}">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="struk-lengket" aria-label="Struk sementara">
+      <div class="struk">
+        <div class="tengah judul-struk">Toko Kue</div>
+        <div class="tengah">Struk sementara</div>
+        <div class="putus"></div>
+        <div class="baris-struk"><span>Pelanggan</span><span id="struk-pelanggan">Umum</span></div>
+        <div class="baris-struk"><span>Kasir</span><span>{{ username }}</span></div>
+        <div class="putus"></div>
+        <div id="struk-daftar"></div>
+        <p id="struk-kosong" class="redup" style="margin:0">Belum ada kue dipilih.</p>
+        <div class="putus"></div>
+        <div class="total-struk"><span>Total bayar</span><span id="struk-total">Rp 0</span></div>
+      </div>
+      <button class="tombol penuh" id="simpan">Simpan transaksi</button>
+    </aside>
+  </div>
+</form>
+{% endif %}
+{% endblock %}
+
+{% block skrip %}
+<script>
+(function () {
+  var kolom = document.querySelectorAll('input[data-harga]');
+  if (!kolom.length) return;
+  var daftar = document.getElementById('struk-daftar');
+  var kosong = document.getElementById('struk-kosong');
+  var total = document.getElementById('struk-total');
+  var simpan = document.getElementById('simpan');
+  var pelanggan = document.getElementById('pelanggan');
+  var namaPelanggan = document.getElementById('struk-pelanggan');
+
+  function rupiah(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+
+  function baris(kiri, kanan) {
+    var el = document.createElement('div');
+    el.className = 'baris-struk';
+    var a = document.createElement('span'); a.textContent = kiri;
+    var b = document.createElement('span'); b.textContent = kanan;
+    el.appendChild(a); el.appendChild(b);
+    return el;
+  }
+
+  function hitung() {
+    var jumlahTotal = 0;
+    daftar.textContent = '';
+    kolom.forEach(function (el) {
+      var qty = parseInt(el.value, 10);
+      if (!qty || qty < 1) return;
+      var sub = qty * parseInt(el.dataset.harga, 10);
+      jumlahTotal += sub;
+      var item = document.createElement('div');
+      item.className = 'item-struk';
+      var nama = document.createElement('div');
+      nama.textContent = el.dataset.nama;
+      item.appendChild(nama);
+      item.appendChild(baris(qty + ' x ' + rupiah(parseInt(el.dataset.harga, 10)), rupiah(sub)));
+      daftar.appendChild(item);
+    });
+    kosong.style.display = jumlahTotal > 0 ? 'none' : '';
+    total.textContent = rupiah(jumlahTotal);
+    simpan.disabled = jumlahTotal === 0;
+    namaPelanggan.textContent = pelanggan.value.trim() || 'Umum';
+  }
+
+  kolom.forEach(function (el) { el.addEventListener('input', hitung); });
+  pelanggan.addEventListener('input', hitung);
+  hitung();
+})();
+</script>
+{% endblock %}

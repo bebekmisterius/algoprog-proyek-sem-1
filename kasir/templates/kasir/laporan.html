@@ -1,0 +1,23 @@
+{% extends "kasir/base.html" %}
+{% load rupiah %}
+{% block judul %}Laporan{% endblock %}
+{% block isi %}
+<h1>Laporan penjualan</h1>
+<p class="sub">Dihitung dari semua transaksi yang tersimpan.</p>
+{% if hasil %}
+<dl class="ringkas">
+  <div><dt>Jumlah transaksi</dt><dd>{{ hasil.jumlah_transaksi }}</dd></div>
+  <div><dt>Total pendapatan</dt><dd>{{ hasil.total_pendapatan|rupiah }}</dd></div>
+  <div><dt>Rata-rata per transaksi</dt><dd>{{ hasil.rata_rata|rupiah }}</dd></div>
+  <div><dt>Kue terlaris</dt><dd>{{ hasil.terlaris }}</dd></div>
+</dl>
+<h2>Jumlah terjual per kue</h2>
+<ul class="batang">
+  {% for r in rincian %}
+  <li><span>{{ r.nama }}</span><span class="bar"><i style="width:{{ r.persen }}%"></i></span><span class="angka">{{ r.qty }}</span></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="kosong">Belum ada transaksi untuk dilaporkan. <a href="{% url 'transaksi_baru' %}">Catat transaksi pertama</a>.</p>
+{% endif %}
+{% endblock %}

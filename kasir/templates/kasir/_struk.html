@@ -1,0 +1,19 @@
+{% load rupiah %}
+<div class="struk">
+  <div class="tengah judul-struk">Toko Kue</div>
+  <div class="tengah">Nota penjualan</div>
+  <div class="putus"></div>
+  <div class="baris-struk"><span>ID</span><span>{{ t.id }}</span></div>
+  <div class="baris-struk"><span>Waktu</span><span>{{ t.waktu }}</span></div>
+  <div class="baris-struk"><span>Pelanggan</span><span>{{ t.pelanggan }}</span></div>
+  <div class="baris-struk"><span>Kasir</span><span>{{ t.petugas }}</span></div>
+  <div class="putus"></div>
+  {% for item in t.items %}
+  <div class="item-struk">
+    <div>{{ item.nama_barang }}</div>
+    <div class="baris-struk"><span>{{ item.qty }} x {{ item.harga_satuan|rupiah }}</span><span>{{ item.subtotal|rupiah }}</span></div>
+  </div>
+  {% endfor %}
+  <div class="putus"></div>
+  <div class="total-struk"><span>Total bayar</span><span>{{ t.total|rupiah }}</span></div>
+</div>

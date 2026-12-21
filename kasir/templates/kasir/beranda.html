@@ -1,0 +1,11 @@
+{% extends "kasir/base.html" %}
+{% block judul %}Beranda{% endblock %}
+{% block isi %}
+<h1>Halo, {{ username }}</h1>
+<p class="sub">Anda masuk sebagai {{ label_role|lower }}. Pilih pekerjaan dari papan menu ini.</p>
+<ul class="papan">
+  {% for m in menu %}
+  <li><a href="{% url m.url %}"><span class="nama">{{ m.label }}</span><span class="titik" aria-hidden="true"></span><span class="ket">{{ m.ket }}</span></a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

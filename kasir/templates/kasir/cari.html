@@ -1,0 +1,12 @@
+{% extends "kasir/base.html" %}
+{% block judul %}{{ judul }}{% endblock %}
+{% block isi %}
+<h1>{{ judul }}</h1>
+<p class="sub">{{ petunjuk }}</p>
+<form method="post" class="form">
+  {% csrf_token %}
+  <label for="id" style="margin-top:0">ID transaksi</label>
+  <input id="id" name="id" placeholder="TRX001" autocomplete="off" autofocus required>
+  <button class="tombol">{{ tombol }}</button>
+</form>
+{% endblock %}

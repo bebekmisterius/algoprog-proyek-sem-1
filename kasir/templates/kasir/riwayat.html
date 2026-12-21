@@ -1,0 +1,26 @@
+{% extends "kasir/base.html" %}
+{% block judul %}Riwayat akses{% endblock %}
+{% block isi %}
+<h1>Riwayat akses</h1>
+<p class="sub">Siapa saja yang mencoba masuk ke sistem, terbaru di paling atas. Password tidak dicatat.</p>
+{% if daftar %}
+<div class="gulir">
+<table class="tabel">
+  <thead><tr><th>Waktu</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for r in daftar %}
+    <tr>
+      <td class="kode">{{ r.waktu }}</td>
+      <td>{{ r.username }}</td>
+      <td>{{ r.email }}</td>
+      <td>{% if r.role == "kepala_toko" %}Kepala toko{% elif r.role == "karyawan" %}Karyawan{% else %}-{% endif %}</td>
+      <td><span class="lencana {{ r.status }}">{{ r.status }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="kosong">Belum ada riwayat akses.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "kasir/base.html" %}
+{% block judul %}Nota {{ t.id }}{% endblock %}
+{% block isi %}
+<div class="nota-kolom">
+  {% include "kasir/_struk.html" %}
+  <div class="aksi">
+    <a class="tombol" href="{% url 'transaksi_baru' %}">Catat transaksi lain</a>
+    <button type="button" class="tombol polos" onclick="window.print()">Cetak nota</button>
+    {% if bisa_edit %}<a class="tombol polos" href="{% url 'edit_form' t.id %}">Edit</a>{% endif %}
+    {% if bisa_hapus %}<a class="tombol bahaya-polos" href="{% url 'hapus_konfirmasi' t.id %}">Hapus</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

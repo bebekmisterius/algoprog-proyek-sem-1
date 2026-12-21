@@ -1,0 +1,32 @@
+{% extends "kasir/base.html" %}
+{% load rupiah %}
+{% block judul %}Edit {{ t.id }}{% endblock %}
+{% block isi %}
+<h1>Edit {{ t.id }}</h1>
+<p class="sub">Dicatat pada {{ t.waktu }}. Pelanggan atau kasir yang dikosongkan tidak diubah.</p>
+<form method="post" style="max-width:640px">
+  {% csrf_token %}
+  <label for="pelanggan" style="margin-top:0">Nama pelanggan</label>
+  <input id="pelanggan" name="pelanggan" value="{{ t.pelanggan }}" autocomplete="off">
+  <label for="petugas">Kasir</label>
+  <input id="petugas" name="petugas" value="{{ t.petugas }}" autocomplete="off">
+
+  <h2 class="h2-kecil">Jumlah pesanan</h2>
+  <div class="daftar-kue">
+    {% for item in t.items %}
+    <div class="kue">
+      <label for="qty_{{ forloop.counter0 }}">
+        <span class="kue-nama">{{ item.nama_barang }}</span>
+        <span class="kue-harga">{{ item.harga_satuan|rupiah }} per buah</span>
+      </label>
+      <input id="qty_{{ forloop.counter0 }}" name="qty_{{ forloop.counter0 }}" type="number" min="1" step="1" inputmode="numeric" value="{{ item.qty }}" required>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="aksi">
+    <button class="tombol">Simpan perubahan</button>
+    <a class="tombol polos" href="{% url 'nota' t.id %}">Batal</a>
+  </div>
+</form>
+{% endblock %}

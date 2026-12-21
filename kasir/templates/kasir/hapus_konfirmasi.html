@@ -1,0 +1,14 @@
+{% extends "kasir/base.html" %}
+{% block judul %}Hapus {{ t.id }}{% endblock %}
+{% block isi %}
+<h1>Hapus {{ t.id }}?</h1>
+<p class="peringatan">Transaksi ini akan dihapus dari data dan tidak bisa dikembalikan.</p>
+<div class="nota-kolom">
+  {% include "kasir/_struk.html" %}
+  <form method="post" class="aksi">
+    {% csrf_token %}
+    <button class="tombol bahaya">Hapus transaksi</button>
+    <a class="tombol polos" href="{% url 'history' %}">Batal</a>
+  </form>
+</div>
+{% endblock %}
