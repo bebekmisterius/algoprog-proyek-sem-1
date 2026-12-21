@@ -1,11 +1,23 @@
 {% extends "kasir/base.html" %}
+{% load static %}
 {% block judul %}Beranda{% endblock %}
 {% block isi %}
-<h1>Halo, {{ username }}</h1>
-<p class="sub">Anda masuk sebagai {{ label_role|lower }}. Pilih pekerjaan dari papan menu ini.</p>
-<ul class="papan">
+<div class="sapa">
+  <div>
+    <h1>Halo, {{ username }}</h1>
+    <p>Anda masuk sebagai {{ label_role|lower }}. Pilih pekerjaan dari menu di bawah ini.</p>
+  </div>
+  <img class="logo" src="{% static 'kasir/logo.png' %}" alt="">
+</div>
+<ul class="kartu">
   {% for m in menu %}
-  <li><a href="{% url m.url %}"><span class="nama">{{ m.label }}</span><span class="titik" aria-hidden="true"></span><span class="ket">{{ m.ket }}</span></a></li>
+  <li>
+    <a href="{% url m.url %}">
+      <span class="ikon {{ m.url }}">{% if m.url == "produk" %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14l-2 9H7zM5 12c0-4 3-4 4-4 0-4 6-4 6 0 1 0 4 0 4 4M12 5V3"/></svg>{% endif %}{% if m.url == "transaksi_baru" %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 10h7M9 14h7M9 18h4"/></svg>{% endif %}{% if m.url == "history" %}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>{% endif %}{% if m.url == "edit_cari" %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>{% endif %}{% if m.url == "hapus_cari" %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>{% endif %}{% if m.url == "laporan" %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20V10"/></svg>{% endif %}{% if m.url == "riwayat_akses" %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H5v16h6M10 12h10M16 8l4 4-4 4"/></svg>{% endif %}</span>
+      <span class="teks"><strong>{{ m.label }}</strong><span>{{ m.ket }}</span></span>
+      <span class="panah" aria-hidden="true">&rarr;</span>
+    </a>
+  </li>
   {% endfor %}
 </ul>
 {% endblock %}

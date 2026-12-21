@@ -1,9 +1,17 @@
 {% extends "kasir/base.html" %}
+{% load static %}
 {% block judul %}Masuk{% endblock %}
+{% block pesan %}{% endblock %}
 {% block isi %}
-<h1>Masuk ke kasir</h1>
-<p class="sub">Gunakan akun kepala toko atau karyawan.</p>
-<form method="post" class="form">
+<div class="masuk">
+  <img src="{% static 'kasir/etalase.jpg' %}" alt="Etalase berisi aneka kue">
+  <section>
+    <div class="kop"><span class="merek"><img class="logo" src="{% static 'kasir/logo.png' %}" alt=""><span>La Pasticceria</span></span></div>
+    <div class="masuk-isi">
+      <h1>Masuk ke Kasir</h1>
+      <p class="sub">Gunakan akun kepala toko atau karyawan.</p>
+      {% include "kasir/_pesan.html" %}
+      <form method="post" class="form">
   {% csrf_token %}
   <label for="email">Email</label>
   <input id="email" name="email" type="email" value="{{ email }}" required autofocus autocomplete="username">
@@ -13,4 +21,7 @@
   <input id="password" name="password" type="password" required autocomplete="current-password">
   <button class="tombol">Masuk</button>
 </form>
+    </div>
+  </section>
+</div>
 {% endblock %}

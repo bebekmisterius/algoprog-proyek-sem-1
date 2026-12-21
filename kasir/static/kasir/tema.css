@@ -1,0 +1,41 @@
+:root{--kertas:#fffaf8;--tinta:#1d1b1c;--lembut:#6d6265;--garis:#f0dcd9;--pandan:#b65469;--pandan-tua:#94394f;--pandan-muda:#fceae8;--mentega:#ffdfd2;--judul:"DM Serif Display",Georgia,serif;--isi:"Urbanist","Segoe UI",sans-serif}
+h1,h2,.judul-struk,.papan .nama,.ringkas dd{font-family:var(--judul);font-weight:400;letter-spacing:0}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+input{border-color:#e9c4c4;border-radius:8px}
+.tombol{border-radius:8px}
+.tabel th{background:#fff1ec}
+.topbar{background:#fff0e9;color:var(--tinta);border-bottom:1px solid var(--garis)}
+.topbar .topbar-in{max-width:1280px}
+.topbar :focus-visible{outline-color:var(--pandan)}
+.merek{display:inline-flex;align-items:center;gap:.5rem;font:400 1.9rem "Pinyon Script",cursive;color:#a8604c;text-decoration:none;white-space:nowrap}
+.merek::before{display:none}
+.merek .logo{width:2.4rem;height:2.4rem}
+.topbar nav{gap:.25rem}
+.topbar nav a,.topbar nav a:hover{color:var(--tinta);padding:.35rem .45rem;border:0;border-radius:8px;white-space:nowrap;font-size:.9rem}
+.topbar nav a:hover{background:#fff}
+.topbar nav a[aria-current="page"]{color:var(--tinta);background:#f6cfc6}
+.pengguna,.pengguna a{color:var(--tinta)}
+.sapa{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 2rem;border-radius:16px;background:linear-gradient(120deg,#fff0e9,#ffe3d8);margin-bottom:1.25rem}
+.sapa p{margin:0;color:var(--lembut)}
+.sapa .logo{width:6rem;height:6rem;flex:none;color:#c9806a}
+.kartu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.kartu li:last-child:nth-child(odd){grid-column:1/-1}
+.kartu a{height:100%;display:flex;align-items:center;gap:1.25rem;padding:1rem 1.25rem;background:#fff;border:1px solid var(--garis);border-radius:14px;box-shadow:0 3px 10px #b6546914;color:var(--tinta);text-decoration:none}
+.kartu a:hover{border-color:var(--pandan)}
+.ikon{width:4rem;height:4rem;flex:none;display:grid;place-items:center;border-radius:50%;background:#fde1e4;color:#8d4453}
+.ikon svg{width:2rem;height:2rem}
+.transaksi_baru{background:#ffedcc}.history{background:#e9e2f8}.edit_cari,.riwayat_akses{background:#ddf0df}.hapus_cari{background:#ffe2d3}.laporan{background:#dde8fa}
+.teks{flex:1;display:flex;flex-direction:column}
+.teks strong{font:400 1.25rem var(--judul)}
+.teks span{color:var(--lembut);font-size:.9rem}
+.panah{width:2rem;height:2rem;flex:none;display:grid;place-items:center;border-radius:50%;background:#f8d3d6;color:var(--pandan-tua)}
+body:has(.masuk) .halaman{max-width:none;padding:0}
+.masuk{display:grid;grid-template-columns:2fr 1fr;min-height:100vh;background:#fff}
+.masuk>img{width:100%;height:100%;object-fit:cover;min-height:0;contain:size}
+.kop{padding:2rem 1.5rem 3.5rem;background:#fff0e9;border-radius:0 0 50% 50%/0 0 2rem 2rem}
+.masuk-isi{padding:2.5rem 1.5rem}
+@media(max-width:900px){.masuk{grid-template-columns:1fr}.masuk>img{height:28vh;contain:none}}
+@media(max-width:640px){.kartu{grid-template-columns:1fr}.sapa .logo{display:none}.topbar .topbar-in nav{flex-wrap:nowrap;overflow-x:auto}}
+.topbar .topbar-in{column-gap:.75rem}.pengguna{font-size:.85rem;white-space:nowrap}
+.kartu a .teks+.panah{margin:0}
+.logo{object-fit:contain}

@@ -1,12 +1,13 @@
+{% load static %}
 <!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block judul %}Kasir{% endblock %} - Toko Kue</title>
+  <title>{% block judul %}Kasir{% endblock %} - La Pasticceria</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Pinyon+Script&family=Urbanist:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --kertas: #f1f4ee;
@@ -146,11 +147,13 @@
       body { background: #fff; }
     }
   </style>
+  <link rel="stylesheet" href="{% static 'kasir/tema.css' %}">
 </head>
 <body>
+  {% if role %}
   <header class="topbar">
     <div class="topbar-in">
-      <a class="merek" href="{% url 'beranda' %}">Toko Kue</a>
+      <a class="merek" href="{% url 'beranda' %}"><img class="logo" src="{% static 'kasir/logo.png' %}" alt=""><span>La Pasticceria</span></a>
       {% if role %}
       <nav aria-label="Menu utama">
         {% for m in menu %}
@@ -164,10 +167,9 @@
       {% endif %}
     </div>
   </header>
+  {% endif %}
   <main class="halaman">
-    {% for pesan in messages %}
-    <div class="pesan {{ pesan.tags }}" role="status">{{ pesan }}</div>
-    {% endfor %}
+    {% block pesan %}{% include "kasir/_pesan.html" %}{% endblock %}
     {% block isi %}{% endblock %}
   </main>
   {% block skrip %}{% endblock %}
