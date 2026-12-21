@@ -15,7 +15,7 @@ Step-by-step untuk menjalankan code ini di web.
 4. Note kalau belum pernah install django, ke terminal kalian terus paste: pip install "django>=6.1". Instal ini butuh waktu yang lumayan 
 5. Kalau instal berhasil tanpa kendala, paste python manage.py migrate ke terminal untuk menyiapkan database. 
 6. Kalau berhasil tanpa kendala, kita akan jalankan webnya dengan paste python manage.py runserver ke terminal, kemudian buka http://127.0.0.1:8000 di browser kalian (chrome, edge, dll). Selama kalian belum tekan `Ctrl+C` di terminal maka server akan terus jalan dan kalian bisa berinteraksi dengan webnya.
-Versi konsol:
+
 
 LOGIN:
 1. Didalam proyek ini kami menyediakan 2 role, satu adalah role manager dan yang lainnya adalah karyawan biasa
