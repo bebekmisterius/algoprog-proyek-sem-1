@@ -38,3 +38,8 @@ ANGGOTA KELOMPOK (kalau ditemukkan kendala bisa hubungi anggota kelompok):
 2. Aqil Ahda Avesena - 3002776213
 3. Meylin Tanhar - 3002803252
 4. Viona - 3002781775
+
+LINK PENGUMPULAN:
+CANVA = https://canva.link/nt4yspff7lv8f8x
+FLOWCHART = https://www.figma.com/board/SIR472OXebAY8gMCdcifTZ/Flowchart-login.py---algoprog-proyek-sem-1?node-id=0-1&p=f&t=YxovoBWBQzTIfghg-0
+VIDEO = https://drive.google.com/file/d/10Be1yWcML27ESHLtWi2GLKzK_g44jqz2/view?usp=drivesdk
